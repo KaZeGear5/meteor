@@ -30,6 +30,12 @@ jobs:
           curl -L -o "libs/baritone-api-fabric-$(grep baritone_version gradle.properties | cut -d= -f2).jar" \
             "https://github.com/cabaletta/baritone/releases/download/v$(grep baritone_version gradle.properties | cut -d= -f2)/baritone-api-fabric-$(grep baritone_version gradle.properties | cut -d= -f2).jar"
 
+      - name: Debug - versions fabric-api pour 1.21.8
+        run: |
+          meta=$(curl -s https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml)
+          filtered=$(echo "$meta" | grep -oE "<version>[^<]*\+1\.21\.8</version>" | tail -20 | tr '\n' ' ')
+          echo "::error::$(echo "$filtered" | tr '%' '_' | head -c 3000)"
+
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
