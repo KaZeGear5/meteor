@@ -13,11 +13,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up JDK 21
+      # Loom 1.19 exige un JVM Gradle 25+ pour tourner (le bytecode du mod
+      # reste compile en 21 via options.release dans build.gradle).
+      - name: Set up JDK 25
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21
+          java-version: 25
 
       # Baritone n'est pas sur un maven public : on le telecharge ici avant
       # le build. Met a jour l'URL si tu changes de version Minecraft/Baritone
