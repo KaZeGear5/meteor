@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "meteor",
+  "version": "${version}",
+  "name": "Meteor",
+  "description": "Client utilitaire modulaire pour serveurs anarchy (Fabric)",
+  "authors": ["KaZeGear5"],
+  "contact": {
+    "homepage": "https://github.com/KaZeGear5"
+  },
+  "license": "MIT",
+  "icon": "assets/meteor/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.kazegear5.meteor.MeteorModClient"
+    ]
+  },
+  "mixins": [
+    "meteor.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "~1.21.8",
+    "java": ">=21"
+  }
+}
