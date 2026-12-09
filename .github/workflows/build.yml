@@ -37,7 +37,10 @@ jobs:
           ./gradlew build --no-daemon --stacktrace 2>&1 | tee build.log
           status=${PIPESTATUS[0]}
           if [ "$status" -ne 0 ]; then
-            msg=$(tail -c 3500 build.log | tr '\n' ' ' | tr '%' '_')
+            msg=$(grep -A 60 "FAILURE: Build failed\|What went wrong" build.log | head -c 3500 | tr '\n' ' ' | tr '%' '_')
+            if [ -z "$msg" ]; then
+              msg=$(tail -c 3500 build.log | tr '\n' ' ' | tr '%' '_')
+            fi
             echo "::error::$msg"
             exit 1
           fi
