@@ -32,7 +32,15 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build
-        run: ./gradlew build --no-daemon
+        run: |
+          set +e
+          ./gradlew build --no-daemon --stacktrace 2>&1 | tee build.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            msg=$(tail -c 3500 build.log | tr '\n' ' ' | tr '%' '_')
+            echo "::error::$msg"
+            exit 1
+          fi
 
       - name: Upload jar
         uses: actions/upload-artifact@v4
