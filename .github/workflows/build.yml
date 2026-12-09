@@ -31,7 +31,7 @@ jobs:
       - name: Debug - fabric-loom versions 1.x disponibles
         run: |
           meta=$(curl -s https://maven.fabricmc.net/fabric-loom/fabric-loom.gradle.plugin/maven-metadata.xml)
-          filtered=$(echo "$meta" | grep -oE "<version>1\.[0-9]+[^<]*</version>" | tr '\n' ' ')
+          filtered=$(echo "$meta" | grep -oE "<version>1\.(1[5-9]|2[0-9])\.[0-9]+</version>" | tr '\n' ' ')
           echo "::error::$(echo "$filtered" | tr '%' '_' | head -c 3000)"
 
       - name: Grant execute permission for gradlew
